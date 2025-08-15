@@ -1,5 +1,5 @@
 {
-  "name": "opgg-mcp",
+  "name": "@iflow-mcp/opgg-mcp",
   "version": "1.0.1",
   "main": "dist/index.js",
   "scripts": {
