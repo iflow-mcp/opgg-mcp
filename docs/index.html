@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OP.GG MCP Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>OP.GG MCP Documentation</h1>
+        <nav>
+            <ul>
+                <li><a href="#introduction">MCP Market Introduction</a></li>
+                <li><a href="#installation">Installation and Usage</a></li>
+                <li><a href="#tools">MCP Tools</a></li>
+                <li><a href="#examples">Code Examples</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="introduction">
+            <h2>MCP Market Introduction</h2>
+            <p>The OP.GG MCP Server is a Model Context Protocol implementation that seamlessly connects OP.GG data with AI agents and platforms. This server enables AI agents to retrieve various OP.GG data via function calling.</p>
+            <p>This MCP server provides AI agents with access to OP.GG data through a standardized interface. It offers a simple way to connect to our remote server (https://mcp-api.op.gg/mcp), allowing for easy installation and immediate access to OP.GG data in a format that's easily consumable by AI models and agent frameworks.</p>
+        </section>
+        
+        <section id="installation">
+            <h2>Installation and Usage Guide</h2>
+            <h3>Direct Connection via StreamableHttp</h3>
+            <p>If you want to connect directly to our StreamableHttp endpoint, you can use the <code>supergateway</code> package. This provides a simple way to connect to our remote server without having to install the full OP.GG MCP Server.</p>
+            
+            <h4>Mac/Linux</h4>
+            <pre><code>{
+  "mcpServers": {
+    "opgg-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "supergateway",
+        "--streamableHttp",
+        "https://mcp-api.op.gg/mcp"
+      ]
+    }
+  }
+}</code></pre>
+            
+            <h4>Windows</h4>
+            <pre><code>{
+  "mcpServers": {
+    "opgg-mcp": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "supergateway",
+        "--streamableHttp",
+        "https://mcp-api.op.gg/mcp"
+      ]
+    }
+  }
+}</code></pre>
+            
+            <h3>Installing via Smithery</h3>
+            <p>To install OP.GG MCP for Claude Desktop automatically via <a href="https://smithery.ai/server/@opgginc/opgg-mcp">Smithery</a>:</p>
+            <pre><code>$ npx -y @smithery/cli@latest install @opgginc/opgg-mcp --client claude --key {SMITHERY_API_KEY}</code></pre>
+            
+            <h3>Adding to MCP Configuration</h3>
+            <h4>Mac/Linux</h4>
+            <pre><code>{
+  "mcpServers": {
+    "opgg-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@opgginc/opgg-mcp",
+        "--key",
+        "{SMITHERY_API_KEY}"
+      ]
+    }
+  }
+}</code></pre>
+            
+            <h4>Windows</h4>
+            <pre><code>{
+  "mcpServers": {
+    "opgg-mcp": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@opgginc/opgg-mcp",
+        "--key",
+        "{SMITHERY_API_KEY}"
+      ]
+    }
+  }
+}</code></pre>
+            <p>After adding the configuration, restart Claude Desktop for the changes to take effect.</p>
+        </section>
+        
+        <section id="tools">
+            <h2>MCP Tools Detailed Explanation</h2>
+ 
+            
+            <h3>League of Legends</h3>
+            <ul>
+                <li><strong>lol-champion-leader-board</strong>: Get ranking board data for League of Legends champions.</li>
+                <li><strong>lol-champion-analysis</strong>: Provides analysis data for League of Legends champions (counter and ban/pick data available in the "weakCounters" field).</li>
+                <li><strong>lol-champion-meta-data</strong>: Retrieves meta data for a specific champion, including statistics and performance metrics.</li>
+                <li><strong>lol-champion-skin-sale</strong>: Retrieves information about champion skins that are currently on sale.</li>
+                <li><strong>lol-summoner-search</strong>: Search for League of Legends summoner information and stats.</li>
+                <li><strong>lol-champion-positions-data</strong>: Retrieves position statistics data for League of Legends champions, including win rates and pick rates by position.</li>
+                <li><strong>lol-summoner-game-history</strong>: Retrieve recent game history for a League of Legends summoner.</li>
+                <li><strong>lol-summoner-renewal</strong>: Refresh and update League of Legends summoner match history and stats.</li>
+            </ul>
+            
+            <h3>Esports (League of Legends)</h3>
+            <ul>
+                <li><strong>esports-lol-schedules</strong>: Get upcoming LoL match schedules.</li>
+                <li><strong>esports-lol-team-standings</strong>: Get team standings for a LoL league.</li>
+            </ul>
+            
+            <h3>Teamfight Tactics (TFT)</h3>
+            <ul>
+                <li><strong>tft-meta-trend-deck-list</strong>: TFT deck list tool for retrieving current meta decks.</li>
+                <li><strong>tft-meta-item-combinations</strong>: TFT tool for retrieving information about item combinations and recipes.</li>
+                <li><strong>tft-champion-item-build</strong>: TFT tool for retrieving champion item build information.</li>
+                <li><strong>tft-recommend-champion-for-item</strong>: TFT tool for retrieving champion recommendations for a specific item.</li>
+                <li><strong>tft-play-style-comment</strong>: This tool provides comments on the playstyle of TFT champions.</li>
+            </ul>
+            
+            <h3>Valorant</h3>
+            <ul>
+                <li><strong>valorant-meta-maps</strong>: Valorant map meta data.</li>
+                <li><strong>valorant-meta-characters</strong>: Valorant character meta data.</li>
+                <li><strong>valorant-leaderboard</strong>: Fetch Valorant leaderboard by region.</li>
+                <li><strong>valorant-agents-composition-with-map</strong>: Retrieve agent composition data for a Valorant map.</li>
+                <li><strong>valorant-characters-statistics</strong>: Retrieve character statistics data for Valorant, optionally filtered by map.</li>
+                <li><strong>valorant-player-match-history</strong>: Retrieve match history for a Valorant player using their game name and tag line.</li>
+            </ul>
+        </section>
+        
+        <section id="examples">
+            <h2>Code Examples and Configuration</h2>
+            <p>The OP.GG MCP Server can be used with any MCP-compatible client. The following content explains installation methods using Claude Desktop as an example.</p>
+            
+            <h3>Example Usage with Claude Desktop</h3>
+            <p>After configuring Claude Desktop with the OP.GG MCP server, you can use tools like:</p>
+            
+            <h4>Getting Champion Meta Data</h4>
+            <pre><code>{
+  "name": "lol-champion-meta-data",
+  "arguments": {
+    "championName": "Ahri"
+  }
+}</code></pre>
+            
+            <h4>Searching for a Summoner</h4>
+            <pre><code>{
+  "name": "lol-summoner-search",
+  "arguments": {
+    "summonerName": "Hide on bush",
+    "region": "KR"
+  }
+}</code></pre>
+            
+            <h4>Getting TFT Meta Decks</h4>
+            <pre><code>{
+  "name": "tft-meta-trend-deck-list"
+}</code></pre>
+            
+            <h4>Getting Valorant Leaderboard</h4>
+            <pre><code>{
+  "name": "valorant-leaderboard",
+  "arguments": {
+    "region": "NA"
+  }
+}</code></pre>
+        </section>
+        
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+            
+            <h3>What is the Model Context Protocol (MCP)?</h3>
+            <p>The Model Context Protocol (MCP) is an open standard that enables AI assistants to securely connect to external systems and tools. It provides a standardized way for AI models to access data and functionality from various sources.</p>
+            
+            <h3>Do I need a Smithery API key to use the OP.GG MCP server?</h3>
+            <p>Yes, you need a Smithery API key to use the OP.GG MCP server. You can get one by signing up at <a href="https://smithery.ai">Smithery</a>.</p>
+            
+            <h3>Which games are supported by the OP.GG MCP server?</h3>
+            <p>The OP.GG MCP server currently supports:</p>
+            <ul>
+                <li>League of Legends</li>
+                <li>Teamfight Tactics (TFT)</li>
+                <li>Valorant</li>
+                <li>Esports data for League of Legends</li>
+            </ul>
+            
+            <h3>Can I use the OP.GG MCP server with other AI assistants besides Claude?</h3>
+            <p>Yes, the OP.GG MCP server can be used with any MCP-compatible client, not just Claude Desktop.</p>
+            
+            <h3>How often is the data updated?</h3>
+            <p>Data is updated in real-time from OP.GG's systems. Some data like summoner statistics might require manual refresh using the <code>lol-summoner-renewal</code> tool.</p>
+            
+            <h3>I'm having trouble connecting to the server. What should I do?</h3>
+            <p>Make sure:</p>
+            <ol>
+                <li>You have a valid Smithery API key</li>
+                <li>Your configuration is correctly formatted</li>
+                <li>You've restarted Claude Desktop after adding the configuration</li>
+                <li>You're using the latest version of the configuration</li>
+            </ol>
+            <p>If issues persist, check the <a href="https://github.com/opgginc/opgg-mcp">GitHub repository</a> for updates or report an issue.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <p>© 2025 OPGG MCP. All rights reserved.</p>
+        <p><a href="https://github.com/opgginc/opgg-mcp">GitHub Repository</a> | <a href="https://modelcontextprotocol.io">Model Context Protocol</a> | <a href="https://op.gg">OP.GG</a></p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
